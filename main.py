@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent
 INDEX_HTML = BASE_DIR / "templates" / "index.html"
+GOOGLE_VERIFICATION_HTML = BASE_DIR / "static" / "google5cabef8323ec5d82.html"
 
 app = FastAPI(
     title="ARNAV ENTERPRISES API",
@@ -24,6 +25,11 @@ class Item(BaseModel):
 @app.get("/", response_class=FileResponse)
 def read_root() -> FileResponse:
     return FileResponse(INDEX_HTML, media_type="text/html")
+
+
+@app.get("/google5cabef8323ec5d82.html", response_class=FileResponse, include_in_schema=False)
+def google_site_verification() -> FileResponse:
+    return FileResponse(GOOGLE_VERIFICATION_HTML, media_type="text/html")
 
 
 @app.get("/health")
