@@ -1,9 +1,15 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+BASE_DIR = Path(__file__).resolve().parent
+INDEX_HTML = BASE_DIR / "templates" / "index.html"
+
 app = FastAPI(
-    title="FastAPI App",
-    description="Starter FastAPI application",
+    title="ARNAV ENTERPRISES API",
+    description="FastAPI application serving the ARNAV ENTERPRISES main page and API endpoints",
     version="0.1.0",
 )
 
@@ -15,9 +21,9 @@ class Item(BaseModel):
     tax: float | None = None
 
 
-@app.get("/")
-def read_root() -> dict[str, str]:
-    return {"message": "Welcome to FastAPI"}
+@app.get("/", response_class=FileResponse)
+def read_root() -> FileResponse:
+    return FileResponse(INDEX_HTML, media_type="text/html")
 
 
 @app.get("/health")

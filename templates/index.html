@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARNAV ENTERPRISES | Mobile Apps, E-Commerce Websites & Social Brand Setup</title>
+  <meta name="description" content="ARNAV ENTERPRISES builds high-speed mobile apps, conversion-focused e-commerce websites, and professional social media pages for small businesses and online brands. Based in Ghaziabad, Uttar Pradesh, India." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090B10',
+            surface: '#111520',
+            surfaceLight: '#171C2B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       Theme Variables & Base Styling
+       ========================================= */
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(248, 250, 252, 0.82);
+    }
+
+    html.dark {
+      --bg-primary: #090B10;
+      --bg-card: #111520;
+      --bg-card-hover: #171C2B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --nav-bg: rgba(9, 11, 16, 0.8);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  background-color 0.3s ease;
+    }
+
+    .theme-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .theme-nav {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       Hardware-Accelerated Animations
+       ========================================= */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.06); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 8s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Scroll-Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Grid Mesh */
+    .hero-grid {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Accordion Transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="theme-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+            AE
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-sm sm:text-base tracking-tight leading-none">ARNAV ENTERPRISES</span>
+            <span class="text-[11px] text-muted tracking-wider uppercase mt-0.5">Apps • Web • Social</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+          <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+          <a href="#services" class="hover:text-emerald-400 transition-colors">Services</a>
+          <a href="#solutions" class="hover:text-emerald-400 transition-colors">Solutions</a>
+          <a href="#process" class="hover:text-emerald-400 transition-colors">Process</a>
+          <a href="#work" class="hover:text-emerald-400 transition-colors">Work</a>
+          <a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a>
+          <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle + CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle Dark or Light Mode"
+            class="p-2.5 rounded-xl border border-slate-500/20 hover:border-emerald-500/40 text-muted hover:text-emerald-400 transition-colors"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Primary CTA -->
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02]"
+          >
+            Get a Free Quote
+          </a>
+
+          <!-- Mobile Drawer Trigger -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-500/20 text-muted hover:text-emerald-400 transition-colors"
+          >
+            <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Mobile Drawer -->
+    <div id="mobileDrawer" class="lg:hidden hidden border-t border-slate-500/15 px-4 pb-5 pt-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">About</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">Services</a>
+      <a href="#solutions" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">Solutions</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">Process</a>
+      <a href="#work" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">Work</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">FAQ</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-400">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-indigo-600">
+          Get a Free Quote
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16 sm:pt-20">
+
+    <!-- =========================================================
+         2. ANIMATED HERO SECTION
+         ========================================================= -->
+    <section class="relative overflow-hidden hero-grid pt-14 pb-20 sm:pt-20 sm:pb-28">
+      <!-- Subtle Animated Ambient Glows -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl animate-glow"></div>
+      <div class="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-indigo-500/15 blur-3xl animate-glow" style="animation-delay: 2s;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Software & Digital Engineering for E-Commerce & Small Businesses
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+              We Build Fast
+              <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">
+                Apps, Websites & Social Pages
+              </span>
+              That Grow Your Business.
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              <strong class="text-emerald-400 font-semibold">ARNAV ENTERPRISES</strong> partners with ambitious small businesses and e-commerce brands to engineer lightning-fast mobile applications, conversion-focused storefronts, and cohesive social media presence—built for speed, mobile users, and measurable ROI.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 shadow-lg shadow-emerald-500/25 transition-all hover:scale-[1.02]"
+              >
+                Start Your Project
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </a>
+              <a
+                href="#services"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold theme-card hover:border-emerald-500/40"
+              >
+                Explore Services
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Floating UI Preview Card -->
+          <div class="lg:col-span-5 reveal" style="transition-delay: 120ms;">
+            <div class="theme-card rounded-2xl p-6 sm:p-7 shadow-2xl animate-float relative">
+              <!-- Top Window Bar -->
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-500/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="text-xs font-mono text-muted">arnav-performance.live</span>
+              </div>
+
+              <!-- Performance Score Header -->
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-muted font-semibold">Core Web Vitals</p>
+                  <h3 class="text-xl font-bold mt-1">Production Ready</h3>
+                </div>
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex flex-col items-center justify-center">
+                  <span class="text-xl font-extrabold text-emerald-400 leading-none">99</span>
+                  <span class="text-[10px] text-emerald-300/80 font-medium">/100</span>
+                </div>
+              </div>
+
+              <!-- Status Badges -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </span>
+                    <div>
+                      <p class="text-sm font-semibold">Ultra-Fast Speed</p>
+                      <p class="text-xs text-muted">Sub-1s First Contentful Paint</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">99/100</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    </span>
+                    <div>
+                      <p class="text-sm font-semibold">Mobile-First Architecture</p>
+                      <p class="text-xs text-muted">Android, iOS & Responsive Web</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full">100%</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </span>
+                    <div>
+                      <p class="text-sm font-semibold">E-Commerce & UPI Ready</p>
+                      <p class="text-xs text-muted">Razorpay, Stripe & Social Sync</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Trust Counter Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 sm:mt-20 reveal">
+          <div class="theme-card rounded-2xl p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400">
+              <span class="counter" data-target="98">0</span>+
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-1 font-medium">Average Speed Score</p>
+          </div>
+          <div class="theme-card rounded-2xl p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400">
+              <span class="counter" data-target="100">0</span>%
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-1 font-medium">Mobile-First Architecture</p>
+          </div>
+          <div class="theme-card rounded-2xl p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-teal-400">
+              <span class="counter" data-target="360">0</span>°
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-1 font-medium">End-to-End Delivery</p>
+          </div>
+          <div class="theme-card rounded-2xl p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400">
+              <span class="counter" data-target="24">0</span>h
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-1 font-medium">Dedicated Support SLA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DETAILED SERVICES SECTION
+         ========================================================= -->
+    <section id="services" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Our Capabilities</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Full-Stack Digital Services Built for Growth
+          </h2>
+          <p class="text-muted mt-3 text-base sm:text-lg">
+            Everything your e-commerce brand or small business needs to launch, sell, and scale—engineered with clean code and modern UX.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Service 1: Mobile App Development -->
+          <article class="theme-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Mobile App Development</h3>
+              <p class="text-muted text-sm sm:text-base leading-relaxed mb-5">
+                Native and cross-platform Android & iOS applications tailored for e-commerce shopping, local ordering, service booking, and customer loyalty—complete with Play Store & App Store launch readiness.
+              </p>
+              <ul class="space-y-2.5 text-sm text-muted mb-6">
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> E-commerce catalog, cart, push notifications & order tracking</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Booking, appointment & local delivery apps for SMBs</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Play Store publishing, compliance & ASO metadata setup</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-500/15">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Flutter</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">React Native</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Android / iOS</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Firebase</span>
+            </div>
+          </article>
+
+          <!-- Service 2: E-Commerce & Business Websites -->
+          <article class="theme-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">E-Commerce & Business Websites</h3>
+              <p class="text-muted text-sm sm:text-base leading-relaxed mb-5">
+                High-converting online stores and corporate business websites engineered for speed, SEO, and seamless checkout with Indian and international payment gateways.
+              </p>
+              <ul class="space-y-2.5 text-sm text-muted mb-6">
+                <li class="flex items-start gap-2.5"><span class="text-indigo-400 font-bold">✓</span> Custom web apps, Shopify & WooCommerce storefronts</li>
+                <li class="flex items-start gap-2.5"><span class="text-indigo-400 font-bold">✓</span> UPI, Razorpay, Cashfree & Stripe checkout integration</li>
+                <li class="flex items-start gap-2.5"><span class="text-indigo-400 font-bold">✓</span> Technical SEO, Schema markup & Core Web Vitals tuning</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-500/15">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Next.js / React</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Shopify</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">WooCommerce</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Razorpay / UPI</span>
+            </div>
+          </article>
+
+          <!-- Service 3: Social Media Pages & Brand Setup -->
+          <article class="theme-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Social Media Pages & Brand Setup</h3>
+              <p class="text-muted text-sm sm:text-base leading-relaxed mb-5">
+                Launch with authority across Instagram, Facebook, YouTube, LinkedIn, and WhatsApp Business. We create cohesive brand pages designed to turn profile visitors into paying customers.
+              </p>
+              <ul class="space-y-2.5 text-sm text-muted mb-6">
+                <li class="flex items-start gap-2.5"><span class="text-teal-400 font-bold">✓</span> Complete setup for Instagram, Facebook, YouTube & LinkedIn</li>
+                <li class="flex items-start gap-2.5"><span class="text-teal-400 font-bold">✓</span> WhatsApp Business catalog, auto-replies & bio lead funnels</li>
+                <li class="flex items-start gap-2.5"><span class="text-teal-400 font-bold">✓</span> Branded highlights, cover banners & launch post templates</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-500/15">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Instagram & FB</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">WhatsApp Business</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">YouTube / LinkedIn</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Brand Kit</span>
+            </div>
+          </article>
+
+          <!-- Service 4: Speed, Security & Ongoing Support -->
+          <article class="theme-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Speed, Security & Ongoing Support</h3>
+              <p class="text-muted text-sm sm:text-base leading-relaxed mb-5">
+                Keep your digital storefront fast, secure, and always online. We provide performance audits, analytics tracking, regular backups, and dedicated developer support.
+              </p>
+              <ul class="space-y-2.5 text-sm text-muted mb-6">
+                <li class="flex items-start gap-2.5"><span class="text-amber-400 font-bold">✓</span> Lighthouse speed optimization & asset compression</li>
+                <li class="flex items-start gap-2.5"><span class="text-amber-400 font-bold">✓</span> SSL hardening, uptime monitoring & automated backups</li>
+                <li class="flex items-start gap-2.5"><span class="text-amber-400 font-bold">✓</span> GA4, Meta Pixel setup & direct technical consultation</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-500/15">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Core Web Vitals</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">GA4 & Pixels</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Cloudflare CDN</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-500/10 text-muted">Maintenance</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TAILORED SOLUTIONS TABS (INTERACTIVE SWITCHER)
+         ========================================================= -->
+    <section id="solutions" class="py-20 sm:py-28 border-y border-slate-500/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Tailored Blueprints</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Solutions Designed for Your Business Stage
+          </h2>
+          <p class="text-muted mt-3">
+            Switch between our specialized packages built for online stores and growing local businesses.
+          </p>
+        </div>
+
+        <!-- Tab Switcher Buttons -->
+        <div class="flex justify-center mb-10 reveal">
+          <div class="inline-flex p-1.5 rounded-2xl theme-card gap-1" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab="ecommerce"
+              class="solution-tab px-5 sm:px-7 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-emerald-500 to-indigo-600 text-white shadow-md"
+            >
+              For E-Commerce Brands
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="smallbiz"
+              class="solution-tab px-5 sm:px-7 py-2.5 rounded-xl text-sm font-semibold transition-all text-muted hover:text-emerald-400"
+            >
+              For Small Businesses
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panel 1: E-Commerce Brands -->
+        <div id="panel-ecommerce" class="solution-panel theme-card rounded-3xl p-7 sm:p-10 reveal">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400">
+                Direct-to-Consumer (D2C) & Online Retail
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold">
+                Turn Browsers into Repeat Buyers Across Web, App & Social
+              </h3>
+              <p class="text-muted leading-relaxed">
+                We build frictionless shopping experiences that load instantly on 4G/5G mobile networks, reduce cart abandonment, and sync your product catalog across your website, mobile app, and Instagram/WhatsApp shops.
+              </p>
+              <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">D2C Storefront & UX</h4>
+                  <p class="text-xs text-muted mt-1">Fast product filtering, variant selectors, and 1-page UPI/Card checkout.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">Mobile Shopping App</h4>
+                  <p class="text-xs text-muted mt-1">Push notifications for offers, saved addresses, and live order tracking.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">Social Storefront Sync</h4>
+                  <p class="text-xs text-muted mt-1">Instagram Shop, Facebook Catalog & WhatsApp order notifications.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">Shipping & Inventory</h4>
+                  <p class="text-xs text-muted mt-1">Shiprocket/Delhivery integration, GST invoicing & stock alerts.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl p-6 bg-gradient-to-br from-emerald-500/10 via-indigo-500/10 to-transparent border border-emerald-500/20 space-y-4">
+                <p class="text-xs uppercase tracking-wider font-bold text-emerald-400">Included Deliverables</p>
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span> High-speed responsive e-commerce website</li>
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span> Android / iOS companion shopping app</li>
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span> Payment gateway + COD verification flow</li>
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span> Branded Instagram & WhatsApp Business setup</li>
+                </ul>
+                <a href="#contact" class="mt-4 inline-flex w-full justify-center items-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors">
+                  Request E-Commerce Proposal
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel 2: Small Businesses -->
+        <div id="panel-smallbiz" class="solution-panel hidden theme-card rounded-3xl p-7 sm:p-10">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-400">
+                Local Services, Agencies, Clinics & Growing SMBs
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold">
+                Establish Instant Credibility & Capture Leads Automatically
+              </h3>
+              <p class="text-muted leading-relaxed">
+                Stand out in your city and online with a crisp, fast business website, local SEO optimization, direct WhatsApp lead capture, and polished social media pages that build trust from the first click.
+              </p>
+              <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">Professional Business Website</h4>
+                  <p class="text-xs text-muted mt-1">Clear service showcase, testimonials, and mobile-first contact flows.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">Local SEO & Maps Visibility</h4>
+                  <p class="text-xs text-muted mt-1">Structured business data so local customers find you on Google.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">WhatsApp & Lead Capture</h4>
+                  <p class="text-xs text-muted mt-1">One-tap WhatsApp inquiries, quote forms & booking calendars.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-500/5 border border-slate-500/10">
+                  <h4 class="font-semibold text-sm">Complete Social Presence</h4>
+                  <p class="text-xs text-muted mt-1">Cohesive profiles on Instagram, Facebook, LinkedIn & YouTube.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl p-6 bg-gradient-to-br from-indigo-500/10 via-emerald-500/10 to-transparent border border-indigo-500/20 space-y-4">
+                <p class="text-xs uppercase tracking-wider font-bold text-indigo-400">Included Deliverables</p>
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">✓</span> Custom mobile-optimized business website</li>
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">✓</span> Optional booking or customer service mobile app</li>
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">✓</span> Local SEO + Google Business Profile alignment</li>
+                  <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">✓</span> Social media pages + launch branding kit</li>
+                </ul>
+                <a href="#contact" class="mt-4 inline-flex w-full justify-center items-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                  Request Small Business Package
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ABOUT ARNAV ENTERPRISES & VERIFIED BUSINESS PROFILE
+         ========================================================= -->
+    <section id="about" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Company Overview -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">About Us</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Developer-Led Engineering Built for Real Business Outcomes
+            </h2>
+            <p class="text-muted text-base sm:text-lg leading-relaxed">
+              <strong>ARNAV ENTERPRISES</strong> is a dedicated software and digital development company headquartered in Ghaziabad, Uttar Pradesh, India. We work directly with founders, e-commerce sellers, and small business owners to turn ideas into fast, reliable digital products.
+            </p>
+            <p class="text-muted leading-relaxed">
+              Unlike bloated agencies that hand off slow templates, our developers write clean, lightweight code focused on mobile responsiveness, rapid load times, and effortless user journeys. Whether you need an e-commerce mobile app, a custom business website, or a complete social media brand setup, we deliver transparent timelines and long-term technical partnership.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-4 pt-3">
+              <div class="theme-card rounded-xl p-4">
+                <p class="font-bold text-emerald-400 text-lg">Speed First</p>
+                <p class="text-xs text-muted mt-1">Optimized for Indian & global mobile networks.</p>
+              </div>
+              <div class="theme-card rounded-xl p-4">
+                <p class="font-bold text-indigo-400 text-lg">Direct Devs</p>
+                <p class="text-xs text-muted mt-1">Communicate directly with the engineers building your product.</p>
+              </div>
+              <div class="theme-card rounded-xl p-4">
+                <p class="font-bold text-teal-400 text-lg">ROI Focused</p>
+                <p class="text-xs text-muted mt-1">Every feature is designed to drive leads, sales, and trust.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Official Company Details Card -->
+          <div class="lg:col-span-5 reveal" style="transition-delay: 100ms;">
+            <div class="theme-card rounded-2xl p-6 sm:p-8 border-emerald-500/20">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-500/15">
+                <div>
+                  <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">Verified Business Profile</span>
+                  <h3 class="text-lg font-bold mt-0.5">Official Company Details</h3>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center" title="Verified Business">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <dl class="space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-muted font-semibold">Company Name</dt>
+                  <dd class="font-bold text-base mt-0.5">ARNAV ENTERPRISES</dd>
+                </div>
+
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-muted font-semibold">Registered Address</dt>
+                  <dd class="mt-1 leading-relaxed">
+                    Khasra No- 462, Noorpur, Near Gurukul School<br />
+                    Muradnagar, Basantpur Saitli<br />
+                    Ghaziabad, Uttar Pradesh - 201206<br />
+                    India
+                  </dd>
+                </div>
+
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-muted font-semibold">Support Email</dt>
+                  <dd class="mt-1 flex items-center gap-2 flex-wrap">
+                    <a href="mailto:sauldeveloperss@gmail.com" class="text-emerald-400 hover:underline font-medium">
+                      sauldeveloperss@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copySupportEmail()"
+                      class="text-xs px-2.5 py-1 rounded-lg bg-slate-500/10 hover:bg-emerald-500/20 text-muted hover:text-emerald-400 transition-colors"
+                    >
+                      Copy
+                    </button>
+                  </dd>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-500/15">
+                  <div>
+                    <dt class="text-xs uppercase tracking-wider text-muted font-semibold">Business Hours</dt>
+                    <dd class="mt-1 text-xs sm:text-sm">Mon–Sat<br />10:00 AM – 7:00 PM IST</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs uppercase tracking-wider text-muted font-semibold">Service Coverage</dt>
+                    <dd class="mt-1 text-xs sm:text-sm">Pan-India & Global Remote Delivery</dd>
+                  </div>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. 4-STEP DEVELOPMENT PROCESS
+         ========================================================= -->
+    <section id="process" class="py-20 sm:py-28 border-y border-slate-500/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">How We Work</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            A Transparent 4-Step Delivery Process
+          </h2>
+          <p class="text-muted mt-3">
+            From initial strategy to launch day and beyond, you stay informed at every milestone.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="theme-card rounded-2xl p-6 relative reveal">
+            <div class="text-4xl font-extrabold text-emerald-500/20 mb-4">01</div>
+            <h3 class="text-lg font-bold mb-2">Discovery & Blueprint</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              We analyze your business goals, target audience, e-commerce catalog, and required features to map a clear technical blueprint and timeline.
+            </p>
+          </div>
+          <!-- Step 2 -->
+          <div class="theme-card rounded-2xl p-6 relative reveal" style="transition-delay: 80ms;">
+            <div class="text-4xl font-extrabold text-indigo-500/20 mb-4">02</div>
+            <h3 class="text-lg font-bold mb-2">UI/UX Design</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              We craft clean, mobile-first interfaces and brand visuals that make navigation effortless and maximize customer trust and conversions.
+            </p>
+          </div>
+          <!-- Step 3 -->
+          <div class="theme-card rounded-2xl p-6 relative reveal" style="transition-delay: 160ms;">
+            <div class="text-4xl font-extrabold text-teal-500/20 mb-4">03</div>
+            <h3 class="text-lg font-bold mb-2">Clean Code & Speed</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Our engineers build your app, website, or social funnel with lightweight code, payment integrations, SEO structure, and strict speed testing.
+            </p>
+          </div>
+          <!-- Step 4 -->
+          <div class="theme-card rounded-2xl p-6 relative reveal" style="transition-delay: 240ms;">
+            <div class="text-4xl font-extrabold text-emerald-500/20 mb-4">04</div>
+            <h3 class="text-lg font-bold mb-2">Launch & Growth</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              We deploy to production or app stores, verify analytics tracking, train your team, and provide ongoing maintenance and technical support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. REPRESENTATIVE PORTFOLIO / SOLUTIONS SHOWCASE
+         ========================================================= -->
+    <section id="work" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Selected Work</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+              Solutions Built for Speed & Conversion
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" class="work-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-white transition-all">All</button>
+            <button type="button" data-filter="apps" class="work-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-card text-muted hover:text-emerald-400 transition-all">Apps</button>
+            <button type="button" data-filter="websites" class="work-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-card text-muted hover:text-emerald-400 transition-all">Websites</button>
+            <button type="button" data-filter="social" class="work-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-card text-muted hover:text-emerald-400 transition-all">Social</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8" id="portfolioGrid">
+          <!-- Project 1: E-Commerce Website -->
+          <article class="project-card theme-card rounded-2xl overflow-hidden reveal" data-category="websites">
+            <div class="h-44 bg-gradient-to-br from-emerald-500/20 via-slate-900 to-indigo-600/20 p-6 flex flex-col justify-between border-b border-slate-500/15">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300">E-Commerce Website</span>
+                <span class="text-xs font-mono text-emerald-300">0.7s Load Time</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center text-white font-bold">KL</div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Kaya Lifestyle D2C Store</h3>
+                  <p class="text-xs text-slate-300">Apparel & Home Decor Brand</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-muted leading-relaxed">
+                Custom mobile-first storefront featuring instant collection filtering, Razorpay UPI 1-click checkout, and automated Shiprocket order sync.
+              </p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-500/15 text-xs font-semibold">
+                <span class="text-emerald-400">+42% Mobile Conversion Lift</span>
+                <span class="text-muted">99/100 Speed Score</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Mobile App -->
+          <article class="project-card theme-card rounded-2xl overflow-hidden reveal" data-category="apps" style="transition-delay: 80ms;">
+            <div class="h-44 bg-gradient-to-br from-indigo-500/20 via-slate-900 to-teal-500/20 p-6 flex flex-col justify-between border-b border-slate-500/15">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300">Mobile App (Android & iOS)</span>
+                <span class="text-xs font-mono text-indigo-300">Flutter + Firebase</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center text-white font-bold">FM</div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">FreshMart Express Delivery</h3>
+                  <p class="text-xs text-slate-300">Hyperlocal Grocery Ordering App</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-muted leading-relaxed">
+                End-to-end customer ordering app with real-time delivery tracking, push offer alerts, wallet balance, and a lightweight admin panel for store owners.
+              </p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-500/15 text-xs font-semibold">
+                <span class="text-indigo-400">3.2x Repeat Order Rate</span>
+                <span class="text-muted">Play Store Ready</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Small Business Website -->
+          <article class="project-card theme-card rounded-2xl overflow-hidden reveal" data-category="websites">
+            <div class="h-44 bg-gradient-to-br from-teal-500/20 via-slate-900 to-emerald-500/20 p-6 flex flex-col justify-between border-b border-slate-500/15">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-300">Business Website</span>
+                <span class="text-xs font-mono text-teal-300">Local SEO Ready</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center text-white font-bold">AP</div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Apex Dental & Wellness Clinic</h3>
+                  <p class="text-xs text-slate-300">Multi-Specialty Local Practice</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-muted leading-relaxed">
+                Clean, trustworthy service website with instant WhatsApp appointment booking, doctor profiles, and structured local SEO schema.
+              </p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-500/15 text-xs font-semibold">
+                <span class="text-teal-400">+65% Monthly Inquiries</span>
+                <span class="text-muted">0.6s First Paint</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Social Brand Setup -->
+          <article class="project-card theme-card rounded-2xl overflow-hidden reveal" data-category="social" style="transition-delay: 80ms;">
+            <div class="h-44 bg-gradient-to-br from-amber-500/20 via-slate-900 to-indigo-500/20 p-6 flex flex-col justify-between border-b border-slate-500/15">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300">Social Media Setup</span>
+                <span class="text-xs font-mono text-amber-300">Multi-Platform</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center text-white font-bold">UB</div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Urban Brew Roasters</h3>
+                  <p class="text-xs text-slate-300">Artisanal Coffee Brand</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-muted leading-relaxed">
+                Complete Instagram, Facebook, YouTube, and WhatsApp Business catalog setup with cohesive highlight covers, bio funnel links, and 15 launch templates.
+              </p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-500/15 text-xs font-semibold">
+                <span class="text-amber-400">Unified Brand Identity</span>
+                <span class="text-muted">Direct WhatsApp Sales</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. INTERACTIVE FAQ ACCORDION
+         ========================================================= -->
+    <section id="faq" class="py-20 sm:py-28 border-y border-slate-500/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Common Questions</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="space-y-4 reveal" id="faqList">
+          <!-- FAQ 1 -->
+          <div class="faq-item theme-card rounded-2xl" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-sm sm:text-base">
+              <span>How long does it take to build a website or mobile app?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-muted leading-relaxed">
+                  A standard business website or social media brand setup typically takes 5–10 business days. Full-featured e-commerce websites take 2–3 weeks, and custom Android/iOS mobile apps take 4–8 weeks depending on integrations and features.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item theme-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-sm sm:text-base">
+              <span>Which payment gateways can you integrate for e-commerce?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-muted leading-relaxed">
+                  We integrate all major Indian and international payment gateways including Razorpay, Cashfree, PhonePe PG, PayU, Stripe, and PayPal—supporting UPI, Credit/Debit Cards, NetBanking, Wallets, and Cash on Delivery (COD).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item theme-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-sm sm:text-base">
+              <span>Do you handle Google Play Store and Apple App Store publishing?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-muted leading-relaxed">
+                  Yes. We guide you through setting up your developer accounts, prepare store screenshots, privacy policies, and ASO-friendly descriptions, and handle the complete build submission and review process.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item theme-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-sm sm:text-base">
+              <span>What is included in your Social Media Pages & Brand Setup service?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-muted leading-relaxed">
+                  We create and optimize your business pages on Instagram, Facebook, YouTube, LinkedIn, and WhatsApp Business—including profile & cover graphics, keyword-rich bios, link-in-bio lead funnels, product catalog sync, and reusable launch post templates.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item theme-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-sm sm:text-base">
+              <span>How is pricing structured for small businesses?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-muted leading-relaxed">
+                  We offer transparent, milestone-based fixed pricing with no hidden fees. After a quick discovery chat, we send a clear written proposal tailored to your exact scope and budget.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item theme-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-sm sm:text-base">
+              <span>Do you provide post-launch maintenance and support?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-muted leading-relaxed">
+                  Absolutely. Every project includes complimentary post-launch stabilization support, and we offer flexible monthly maintenance plans for security updates, speed monitoring, and new feature additions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. CONTACT & PROJECT INQUIRY SECTION
+         ========================================================= -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Get In Touch</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Let’s Build Your Next Digital Product
+          </h2>
+          <p class="text-muted mt-3">
+            Share your requirements below and our developers at <strong>ARNAV ENTERPRISES</strong> will respond within 24 business hours.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Interactive Inquiry Form -->
+          <div class="lg:col-span-7 theme-card rounded-2xl p-6 sm:p-8 reveal">
+            <form id="inquiryForm" class="space-y-5" novalidate>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Your Name *</label>
+                  <input
+                    id="clientName"
+                    type="text"
+                    required
+                    placeholder="e.g., Rahul Sharma"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-500/5 border border-slate-500/20 focus:border-emerald-500 focus:outline-none text-sm"
+                  />
+                </div>
+                <div>
+                  <label for="clientEmail" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Email Address *</label>
+                  <input
+                    id="clientEmail"
+                    type="email"
+                    required
+                    placeholder="you@business.com"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-500/5 border border-slate-500/20 focus:border-emerald-500 focus:outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="businessType" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Business Type</label>
+                <select
+                  id="businessType"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-500/5 border border-slate-500/20 focus:border-emerald-500 focus:outline-none text-sm"
+                >
+                  <option value="E-Commerce Brand" class="bg-slate-900 text-white">E-Commerce / D2C Brand</option>
+                  <option value="Small Business" class="bg-slate-900 text-white">Small / Local Business</option>
+                  <option value="Startup" class="bg-slate-900 text-white">New Startup / Founder</option>
+                  <option value="Other" class="bg-slate-900 text-white">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">Services Needed *</span>
+                <div class="grid sm:grid-cols-2 gap-2.5">
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-500/5 border border-slate-500/15 cursor-pointer hover:border-emerald-500/40 text-sm">
+                    <input type="checkbox" name="services" value="Mobile App Development" class="accent-emerald-500 w-4 h-4" />
+                    <span>Mobile App</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-500/5 border border-slate-500/15 cursor-pointer hover:border-emerald-500/40 text-sm">
+                    <input type="checkbox" name="services" value="E-Commerce / Business Website" class="accent-emerald-500 w-4 h-4" checked />
+                    <span>Website / E-Commerce</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-500/5 border border-slate-500/15 cursor-pointer hover:border-emerald-500/40 text-sm">
+                    <input type="checkbox" name="services" value="Social Media Pages Setup" class="accent-emerald-500 w-4 h-4" />
+                    <span>Social Media Pages</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-500/5 border border-slate-500/15 cursor-pointer hover:border-emerald-500/40 text-sm">
+                    <input type="checkbox" name="services" value="Speed & Ongoing Support" class="accent-emerald-500 w-4 h-4" />
+                    <span>Speed & Support</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectDetails" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Project Details *</label>
+                <textarea
+                  id="projectDetails"
+                  rows="4"
+                  required
+                  placeholder="Tell us about your business, goals, and timeline..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-500/5 border border-slate-500/20 focus:border-emerald-500 focus:outline-none text-sm resize-none"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button
+                  type="submit"
+                  class="flex-1 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 shadow-lg shadow-emerald-500/20 transition-all"
+                >
+                  Submit Project Inquiry
+                </button>
+                <button
+                  type="button"
+                  id="directEmailBtn"
+                  class="px-5 py-3.5 rounded-xl text-sm font-semibold border border-slate-500/25 hover:border-emerald-500/50 text-muted hover:text-emerald-400 transition-colors"
+                >
+                  Send via Email App
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Detailed Address & Support Card -->
+          <div class="lg:col-span-5 space-y-6 reveal" style="transition-delay: 100ms;">
+            <div class="theme-card rounded-2xl p-6 sm:p-8 space-y-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Headquarters & Support</span>
+                <h3 class="text-xl font-bold mt-1">ARNAV ENTERPRISES</h3>
+              </div>
+
+              <!-- Address Block -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </div>
+                <div class="text-sm leading-relaxed">
+                  <p class="font-semibold mb-1">Registered Office Address</p>
+                  <p class="text-muted">
+                    Khasra No- 462, Noorpur, Near Gurukul School<br />
+                    Muradnagar, Basantpur Saitli<br />
+                    Ghaziabad, Uttar Pradesh - 201206<br />
+                    India
+                  </p>
+                </div>
+              </div>
+
+              <!-- Email Block -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div class="text-sm">
+                  <p class="font-semibold mb-1">Direct Support Email</p>
+                  <a href="mailto:sauldeveloperss@gmail.com" class="text-emerald-400 hover:underline font-medium break-all">
+                    sauldeveloperss@gmail.com
+                  </a>
+                  <div class="mt-2.5 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onclick="copySupportEmail()"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-500/10 hover:bg-emerald-500/20 text-muted hover:text-emerald-400 transition-colors"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                      Copy Email
+                    </button>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Khasra+No+462+Noorpur+Gurukul+School+Muradnagar+Basantpur+Saitli+Ghaziabad+Uttar+Pradesh+201206+India"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 transition-colors"
+                    >
+                      View on Google Maps ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hours -->
+              <div class="pt-4 border-t border-slate-500/15 text-xs text-muted flex items-center justify-between">
+                <span>Mon – Sat: 10:00 AM – 7:00 PM IST</span>
+                <span class="text-emerald-400 font-semibold">● Accepting Projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       10. COMPREHENSIVE FOOTER
+       ========================================================= -->
+  <footer class="border-t border-slate-500/15 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-500/15">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xs">
+              AE
+            </div>
+            <span class="font-bold text-base tracking-tight">ARNAV ENTERPRISES</span>
+          </div>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Software & digital development partner building fast mobile apps, e-commerce websites, and social media brand pages for growing businesses.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold text-sm mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li><a href="#about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+            <li><a href="#services" class="hover:text-emerald-400 transition-colors">Services</a></li>
+            <li><a href="#solutions" class="hover:text-emerald-400 transition-colors">Solutions</a></li>
+            <li><a href="#work" class="hover:text-emerald-400 transition-colors">Selected Work</a></li>
+            <li><a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-semibold text-sm mb-4">Services</h4>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li><a href="#services" class="hover:text-emerald-400 transition-colors">Mobile App Development</a></li>
+            <li><a href="#services" class="hover:text-emerald-400 transition-colors">E-Commerce Websites</a></li>
+            <li><a href="#services" class="hover:text-emerald-400 transition-colors">Social Media Brand Setup</a></li>
+            <li><a href="#services" class="hover:text-emerald-400 transition-colors">Speed & Ongoing Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Address & Contact -->
+        <div>
+          <h4 class="font-semibold text-sm mb-4">Official Address</h4>
+          <address class="not-italic text-xs sm:text-sm text-muted leading-relaxed space-y-2">
+            <p class="font-semibold text-emerald-400">ARNAV ENTERPRISES</p>
+            <p>
+              Khasra No- 462, Noorpur, Near Gurukul School,<br />
+              Muradnagar, Basantpur Saitli,<br />
+              Ghaziabad, Uttar Pradesh - 201206, India
+            </p>
+            <p>
+              Email: <a href="mailto:sauldeveloperss@gmail.com" class="hover:text-emerald-400 underline">sauldeveloperss@gmail.com</a>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <p>© 2026 ARNAV ENTERPRISES. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <button type="button" onclick="openModal('privacyModal')" class="hover:text-emerald-400 transition-colors">Privacy Policy</button>
+          <button type="button" onclick="openModal('termsModal')" class="hover:text-emerald-400 transition-colors">Terms of Service</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LEGAL MODALS (PRIVACY POLICY & TERMS OF SERVICE)
+       ========================================================= -->
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="theme-card rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between p-5 border-b border-slate-500/15">
+        <h3 id="privacyTitle" class="font-bold text-lg">Privacy Policy — ARNAV ENTERPRISES</h3>
+        <button type="button" onclick="closeModal('privacyModal')" class="p-1.5 rounded-lg text-muted hover:text-emerald-400" aria-label="Close Privacy Policy">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-sm text-muted space-y-4 leading-relaxed">
+        <p><strong>Effective Date:</strong> January 1, 2026</p>
+        <p>
+          <strong>ARNAV ENTERPRISES</strong> (located at Khasra No- 462, Noorpur, Near Gurukul School, Muradnagar, Basantpur Saitli, Ghaziabad, Uttar Pradesh - 201206, India) respects your privacy and is committed to protecting the personal information you share with us.
+        </p>
+        <h4 class="font-semibold text-emerald-400">1. Information We Collect</h4>
+        <p>
+          When you submit a project inquiry or email us at <strong>sauldeveloperss@gmail.com</strong>, we collect your name, email address, business type, and project details solely to respond to your inquiry and provide development quotes.
+        </p>
+        <h4 class="font-semibold text-emerald-400">2. How We Use Information</h4>
+        <p>
+          We use your information exclusively for client communication, project scoping, and delivering requested software, web, or social media services. We never sell or rent your data to third parties.
+        </p>
+        <h4 class="font-semibold text-emerald-400">3. Contact Us</h4>
+        <p>
+          For any privacy-related requests or data deletion inquiries, please contact us at <a href="mailto:sauldeveloperss@gmail.com" class="text-emerald-400 underline">sauldeveloperss@gmail.com</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms of Service Modal -->
+  <div id="termsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="theme-card rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between p-5 border-b border-slate-500/15">
+        <h3 id="termsTitle" class="font-bold text-lg">Terms of Service — ARNAV ENTERPRISES</h3>
+        <button type="button" onclick="closeModal('termsModal')" class="p-1.5 rounded-lg text-muted hover:text-emerald-400" aria-label="Close Terms of Service">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-sm text-muted space-y-4 leading-relaxed">
+        <p><strong>Effective Date:</strong> January 1, 2026</p>
+        <p>
+          These Terms of Service govern your use of the website and software development services provided by <strong>ARNAV ENTERPRISES</strong>, registered at Khasra No- 462, Noorpur, Near Gurukul School, Muradnagar, Basantpur Saitli, Ghaziabad, Uttar Pradesh - 201206, India.
+        </p>
+        <h4 class="font-semibold text-emerald-400">1. Scope of Services</h4>
+        <p>
+          All mobile app, website, e-commerce, and social media setup projects are governed by a written project proposal detailing deliverables, milestones, and timelines agreed upon prior to commencement.
+        </p>
+        <h4 class="font-semibold text-emerald-400">2. Intellectual Property</h4>
+        <p>
+          Upon full payment of agreed project milestones, ownership of custom-developed code, designs, and brand assets transfers to the client as specified in the project agreement.
+        </p>
+        <h4 class="font-semibold text-emerald-400">3. Support & Jurisdiction</h4>
+        <p>
+          Support inquiries are handled via <strong>sauldeveloperss@gmail.com</strong> during business hours (Mon–Sat, 10:00 AM – 7:00 PM IST). Any disputes shall be subject to the jurisdiction of Ghaziabad, Uttar Pradesh, India.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-xl bg-slate-900 text-white border border-emerald-500/40 shadow-2xl text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <!-- =========================================================
+       LIGHTWEIGHT VANILLA JAVASCRIPT
+       ========================================================= -->
+  <script>
+    // 1. Toast Notification Helper (replaces alert)
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    // 2. Copy Support Email (iframe-safe fallback using execCommand)
+    function copySupportEmail() {
+      const email = 'sauldeveloperss@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied sauldeveloperss@gmail.com to clipboard!');
+      } catch (err) {
+        showToast('Support Email: sauldeveloperss@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 3. Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      try {
+        localStorage.setItem('arnav-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // Restore saved theme if available
+    try {
+      const savedTheme = localStorage.getItem('arnav-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      }
+    } catch (e) {}
+
+    // 4. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileDrawer.classList.contains('hidden');
+      if (forceClose || !isHidden) {
+        mobileDrawer.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        mobileDrawer.classList.remove('hidden');
+        menuOpenIcon.classList.add('hidden');
+        menuCloseIcon.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // 5. Scroll-Reveal & Animated Counters (IntersectionObserver)
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Animated Stat Counters
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const duration = 1200;
+          const startTime = performance.now();
+
+          function updateCounter(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target);
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              el.textContent = target;
+            }
+          }
+          requestAnimationFrame(updateCounter);
+          counterObserver.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    document.querySelectorAll('.counter').forEach((el) => counterObserver.observe(el));
+
+    // 6. Tailored Solutions Tab Switcher
+    const solutionTabs = document.querySelectorAll('.solution-tab');
+    const solutionPanels = document.querySelectorAll('.solution-panel');
+
+    solutionTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+
+        solutionTabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            t.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-indigo-600', 'text-white', 'shadow-md');
+            t.classList.remove('text-muted');
+          } else {
+            t.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-indigo-600', 'text-white', 'shadow-md');
+            t.classList.add('text-muted');
+          }
+        });
+
+        solutionPanels.forEach((panel) => {
+          if (panel.id === `panel-${target}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 7. Portfolio Filter
+    const filterButtons = document.querySelectorAll('.work-filter');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          if (b === btn) {
+            b.classList.add('bg-emerald-500', 'text-white');
+            b.classList.remove('theme-card', 'text-muted');
+          } else {
+            b.classList.remove('bg-emerald-500', 'text-white');
+            b.classList.add('theme-card', 'text-muted');
+          }
+        });
+
+        projectCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 8. Interactive FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach((el) => el.setAttribute('data-open', 'false'));
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+        }
+      });
+    });
+
+    // 9. Contact Form Validation & Direct Email Option
+    const inquiryForm = document.getElementById('inquiryForm');
+    const directEmailBtn = document.getElementById('directEmailBtn');
+
+    function getFormValues() {
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const businessType = document.getElementById('businessType').value;
+      const details = document.getElementById('projectDetails').value.trim();
+      const services = Array.from(document.querySelectorAll('input[name="services"]:checked')).map((c) => c.value);
+      return { name, email, businessType, details, services };
+    }
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { name, email, details, services } = getFormValues();
+
+      if (!name || !email || !email.includes('@')) {
+        showToast('Please enter a valid name and email address.');
+        return;
+      }
+      if (services.length === 0) {
+        showToast('Please select at least one service.');
+        return;
+      }
+      if (!details) {
+        showToast('Please share brief details about your project.');
+        return;
+      }
+
+      showToast('Thank you! Your inquiry for ARNAV ENTERPRISES has been received.');
+      inquiryForm.reset();
+    });
+
+    directEmailBtn.addEventListener('click', () => {
+      const { name, email, businessType, details, services } = getFormValues();
+      const subject = encodeURIComponent(`Project Inquiry from ${name || 'Website Visitor'} (${businessType})`);
+      const body = encodeURIComponent(
+        `Hello ARNAV ENTERPRISES,\n\nName: ${name || 'N/A'}\nEmail: ${email || 'N/A'}\nBusiness Type: ${businessType}\nServices Needed: ${services.join(', ') || 'Not specified'}\n\nProject Details:\n${details || 'Please get in touch regarding my project.'}`
+      );
+      window.location.href = `mailto:sauldeveloperss@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // 10. Legal Modals
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals when clicking outside the dialog box
+    ['privacyModal', 'termsModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+  </script>
+</body>
+</html>
